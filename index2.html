@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</title>
+
+<style>
+/* ECHONA COUNTDOWN TIMER */
+
+.echona-timer {
+    max-width: 750px;
+    margin: 35px auto 10px;
+    padding: 25px 20px;
+    background: linear-gradient(145deg, #21170d, #090705);
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    box-shadow: 0 0 25px #d4af3730;
+}
+
+.timer-title {
+    color: #e8bd63 !important;
+    font: bold 15px Georgia, serif !important;
+    letter-spacing: 5px;
+    margin: 0 0 22px !important;
+}
+
+.timer-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.timer-box {
+    padding: 15px 5px;
+    background: #120e08;
+    border: 1px solid #a98236;
+    border-radius: 7px;
+    box-shadow: inset 0 0 15px #d4af3715;
+}
+
+.timer-box strong {
+    display: block;
+    color: #f4d17b;
+    font-size: clamp(25px, 5vw, 45px);
+    text-shadow: 0 0 12px #d4af3788;
+}
+
+.timer-box span {
+    display: block;
+    margin-top: 8px;
+    color: #d8c49b;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+.timer-date {
+    margin: 20px 0 0 !important;
+    color: #d4af37 !important;
+    font: 12px Arial, sans-serif !important;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 500px) {
+    .timer-boxes {
+        gap: 6px;
+    }
+
+    .timer-box {
+        padding: 12px 3px;
+    }
+
+    .timer-box span {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+.flow-description {
+    margin-top: 12px;
+    max-width: 780px;
+    color: #d0c5a9;
+    font: 13px/1.8 Arial, sans-serif;
+    font-weight: normal;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.flow-description b {
+    color: var(--gold);
+}
+
+:root {
+    --bg: #050505;
+    --panel: #111111;
+    --gold: #d4af37;
+    --cream: #f5f5f5;
+    --muted: #bdbdbd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 20%, #242424, transparent 35%),
+        radial-gradient(circle at 85% 70%, #33270b, transparent 30%),
+        #050505;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 7%;
+    background: #080b0cf2;
+    border-bottom: 1px solid #e8bd6355;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.navlinks {
+    display: flex;
+    gap: 22px;
+}
+
+.navlinks a {
+    font: 12px Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color .3s;
+}
+
+.navlinks a:hover {
+    color: var(--gold);
+}
+
+.menu {
+    display: none;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        radial-gradient(ellipse at center, #202020 0%, #090909 68%, #000 100%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    animation: entrance 1.5s ease both;
+}
+
+.hero-image img {
+    width: 90%;
+    max-width: 1050px;
+    height: auto;
+    display: block;
+    margin: auto;
+    background: transparent;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px #3c3c19)
+            drop-shadow(0 0 10px #9e8229);
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.eyebrow {
+    color: var(--gold);
+    font: bold 12px Arial, sans-serif;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.skull {
+    font-size: clamp(70px, 12vw, 125px);
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px #e8bd6344);
+    animation: skullFloat 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 90px);
+    text-transform: uppercase;
+    line-height: 1;
+    text-shadow: 0 5px 0 #000, 0 0 22px #d4af3733;
+}
+
+h1 span {
+    display: block;
+    color: var(--gold);
+    margin-top: 12px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 25px auto;
+    font: 16px/1.8 Arial, sans-serif;
+    color: #e0e0e0;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 23px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: #10100b;
+    font: bold 12px Arial, sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn.outline {
+    background: transparent;
+    color: var(--cream);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #e8bd6366;
+}
+
+.ghost-ship {
+    position: absolute;
+    z-index: 2;
+    bottom: 7%;
+    right: 7%;
+    font-size: clamp(35px, 7vw, 75px);
+    opacity: .7;
+    filter: drop-shadow(0 0 12px #e8bd6366);
+    animation: shipSail 9s ease-in-out infinite;
+}
+
+.scroll-note {
+    margin-top: 40px;
+    font: 11px Arial, sans-serif;
+    color: var(--gold);
+    letter-spacing: 4px;
+    animation: bob 1.5s infinite;
+}
+
+/* BACKGROUND EFFECTS */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: var(--gold);
+    text-shadow: 0 0 12px var(--gold);
+    animation: twinkle 2s infinite alternate;
+}
+
+.falling-star {
+    position: fixed;
+    top: -20px;
+    z-index: 2;
+    pointer-events: none;
+    color: #f5cf75;
+    text-shadow: 0 0 12px #ffce65;
+    animation: starFall linear forwards;
+}
+
+.fog {
+    position: fixed;
+    width: 180%;
+    height: 250px;
+    left: -40%;
+    bottom: -70px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: .12;
+    filter: blur(40px);
+    background: radial-gradient(
+        ellipse,
+        #b8b8b8,
+        #555555 30%,
+        transparent 70%
+    );
+    animation: fogMove 18s ease-in-out infinite alternate;
+}
+
+.lightning {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: white;
+    opacity: 0;
+}
+
+.lightning.flash {
+    animation: lightningFlash .45s ease-out;
+}
+
+.cursor-particle {
+    position: fixed;
+    z-index: 100;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f5cf75;
+    box-shadow: 0 0 12px #ffbf45;
+    pointer-events: none;
+    animation: particleFade .8s forwards;
+}
+
+/* FLOATING CODE */
+
+.code-motion {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-code {
+    position: absolute;
+    color: #d6a75e;
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: bold;
+    opacity: 0;
+    white-space: nowrap;
+    text-shadow: 0 0 8px #c58b39;
+    animation: codeFreeMotion linear infinite;
+}
+
+@keyframes codeFreeMotion {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .55;
+    }
+
+    50% {
+        transform: translate(100px, -120px) rotate(8deg);
+        opacity: .8;
+    }
+
+    100% {
+        transform: translate(-100px, -350px) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 90px 7%;
+    scroll-margin-top: 80px;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 55px);
+    text-transform: uppercase;
+}
+
+.section-heading p {
+    margin-top: 17px;
+    color: var(--muted);
+    font: 15px/1.8 Arial, sans-serif;
+}
+
+.divider {
+    width: 130px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+    margin: 22px auto;
+}
+
+/* ABOUT AND CARDS */
+
+.about {
+    background: #0d0d0d;
+}
+
+.cards {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    background: linear-gradient(145deg, #1c1c1c, #080808);
+    border: 1px solid #d4af3755;
+    transition: transform .35s, border-color .35s, box-shadow .35s;
+}
+
+.card::after {
+    content: "✦";
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    font-size: 45px;
+    color: #e8bd6322;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px #0008;
+}
+
+.card .icon {
+    font-size: 43px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: var(--gold);
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: #dedede;
+    font: 14px/1.8 Arial, sans-serif;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 900px;
+    margin: 35px auto 0;
+}
+
+.stat {
+    text-align: center;
+    padding: 22px;
+    background: #080808;
+    border-top: 1px solid #e8bd63;
+    border-bottom: 1px solid #e8bd6344;
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.stat span {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+    background: radial-gradient(
+        ellipse at top,
+        #292929,
+        #050505 75%
+    );
+}
+
+.countdown {
+    max-width: 900px;
+    margin: 35px auto 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.timebox {
+    padding: 25px 10px;
+    background: #080808;
+    border: 1px solid #e8bd6377;
+    transition: .3s;
+    text-align: center;
+}
+
+.timebox:hover {
+    box-shadow: 0 0 20px #e8bd6333;
+}
+
+.timebox strong {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(30px, 5vw, 55px);
+}
+
+.timebox span {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #d0d0d0;
+}
+
+.small-note {
+    color: #a9a79d;
+    font: 12px/1.7 Arial, sans-serif;
+}
+
+/* JUDGES */
+
+.judges-section {
+    background: #0d0d0d;
+}
+
+.judges-section {
+    padding: 80px 3%;
+    background:
+        radial-gradient(circle at center, #49301c 0%, #1b1009 75%);
+    overflow: hidden;
+}
+
+.judges-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 55px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.judge-card {
+    position: relative;
+    padding: 48px 20px 25px;
+    background: linear-gradient(145deg, #e9d6ae, #b99a68);
+    border: 2px solid #c69d4b;
+    border-radius: 65px 65px 12px 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.judge-card::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 5px dashed #715039;
+    border-radius: 45px 45px 8px 8px;
+    pointer-events: none;
+}
+
+.judge-inner {
+    position: relative;
+    z-index: 2;
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(145deg, #c5a16a, #f0d9a6, #987044);
+    border-radius: 45px 45px 12px 12px;
+    box-shadow: 0 12px 25px rgba(65,35,10,0.35);
+}
+
+.judge-photo-frame {
+    padding: 12px;
+    background: linear-gradient(135deg, #80572c, #f5d77c, #9c702f);
+    border-radius: 35px 35px 10px 10px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.judge-photo-frame img {
+    width: 100%;
+    height: 390px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #090705;
+    border-radius: 25px 25px 5px 5px;
+}
+
+.judge-inner h3 {
+    color: #3b2412;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 25px 0 10px;
+}
+
+.judge-inner p {
+    color: #62452a;
+    font-size: 14px;
+}
+
+.judge-ornament {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    left: 28px;
+    font-size: 40px;
+}
+
+.judge-star {
+    position: absolute;
+    z-index: 3;
+    top: 28px;
+    right: 28px;
+    color: #c99c3c;
+    font-size: 38px;
+}
+
+@media(max-width: 900px) {
+    .judges-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .judge-photo-frame img {
+        height: 450px;
+    }
+}
+
+.judge-photo {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: radial-gradient(circle, #303030, #090909);
+    display: grid;
+    place-items: center;
+    font-size: 50px;
+    box-shadow: 0 0 20px #e8bd6322;
+}
+
+.single-judge {
+    position: relative;
+    width: min(360px, 100%);
+    margin: 0 auto;
+    padding: 38px 28px 32px;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(145deg, #171717, #050505 72%);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 28px #d4af3720;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.single-judge::before {
+    content: "✦";
+    position: absolute;
+    top: 8px;
+    right: 16px;
+    color: #d4af374d;
+    font-size: 34px;
+}
+
+.single-judge:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px #d4af3740;
+}
+
+.single-judge .judge-photo {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: radial-gradient(circle, #292929, #050505 75%);
+    display: grid;
+    place-items: center;
+    font-size: 58px;
+    color: #fff;
+    box-shadow: 0 0 24px #d4af3730;
+}
+
+.judge-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font: bold 10px Arial, sans-serif;
+    letter-spacing: 3px;
+}
+
+.single-judge h3 {
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 27px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.single-judge p {
+    color: #d8d8d8;
+    font: 14px/1.7 Arial, sans-serif;
+}
+
+.judge-line {
+    width: 70px;
+    height: 2px;
+    margin: 22px auto 0;
+    background: var(--gold);
+    box-shadow: 0 0 12px #d4af3766;
+}
+
+/* EVENT FLOW */
+
+.event-flow-section {
+    background: #0d0d0d;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-flow-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 95%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.event-flow-section::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        #d4af370b,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.flow-item {
+    width: 100%;
+    max-width: 100%;
+    padding: 28px 45px;
+    min-height: 120px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    min-height: 88px;
+    padding: 17px 28px;
+    background: linear-gradient(
+        100deg,
+        #19150b,
+        #111111 45%,
+        #1c170a
+    );
+    border: 1px solid #d4af3766;
+    box-shadow:
+        0 0 12px #d4af3710,
+        inset 0 0 18px #d4af3708;
+    transition: .4s ease;
+    overflow: hidden;
+}
+
+.flow-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #f5cf7520,
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: .7s;
+}
+
+.flow-item:hover::before {
+    left: 150%;
+}
+
+.flow-item:hover {
+    transform: translateX(8px);
+    border-color: var(--gold);
+    box-shadow:
+        0 0 12px #d4af3744,
+        0 0 28px #d4af3722,
+        inset 0 0 20px #d4af3710;
+}
+
+.flow-number {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #080808;
+    color: var(--gold);
+    font: bold 17px Georgia, serif;
+    box-shadow: 0 0 15px #d4af3733;
+    transition: .3s;
+}
+
+.flow-item:hover .flow-number {
+    background: var(--gold);
+    color: #080808;
+    box-shadow: 0 0 22px #d4af3788;
+}
+
+.flow-text {
+    position: relative;
+    z-index: 1;
+    color: #f1e6c5;
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 2vw, 20px);
+    letter-spacing: .5px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.flow-text span {
+    display: block;
+    margin-top: 5px;
+    color: #bdb39b;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.flow-item:last-child {
+    border-color: #e8bd63;
+    background: linear-gradient(
+        100deg,
+        #30240b,
+        #17130a,
+        #30240b
+    );
+    box-shadow: 0 0 20px #d4af3730;
+}
+
+.flow-item:last-child .flow-number {
+    background: var(--gold);
+    color: #080808;
+}
+
+/* RULES */
+
+.rules {
+    max-width: 900px;
+    margin: auto;
+}
+
+.rule {
+    padding: 20px;
+    margin-bottom: 12px;
+    background: #111111;
+    border-left: 3px solid var(--gold);
+    color: #d8d8d8;
+    font: 14px/1.8 Arial, sans-serif;
+}
+
+.rule b {
+    color: var(--gold);
+}
+
+/* CTA AND FOOTER */
+
+.cta {
+    text-align: center;
+    background: linear-gradient(180deg, #111111, #17130a);
+    border-top: 1px solid #e8bd6344;
+}
+
+.cta p {
+    max-width: 600px;
+    margin: 20px auto;
+    color: var(--muted);
+    font: 15px/1.8 Arial, sans-serif;
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    background: #030303;
+    border-top: 1px solid #e8bd6344;
+    color: #bdbdbd;
+    font: 12px/1.8 Arial, sans-serif;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes skullFloat {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-18px) rotate(4deg); }
+}
+
+@keyframes shipSail {
+    0%, 100% {
+        transform: translateX(0) translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateX(-45px) translateY(-15px) rotate(3deg);
+    }
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+@keyframes starFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fogMove {
+    from { transform: translateX(-15%) scale(1); }
+    to { transform: translateX(15%) scale(1.2); }
+}
+
+@keyframes lightningFlash {
+    0%, 25%, 55% { opacity: .65; }
+    15%, 40% { opacity: .04; }
+    100% { opacity: 0; }
+}
+
+@keyframes particleFade {
+    to {
+        transform: translateY(-30px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes bob {
+    50% { transform: translateY(7px); }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        padding: 15px 5%;
+    }
+
+    .navlinks {
+        gap: 12px;
+    }
+
+    .navlinks a {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-image img {
+        animation: none;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .navlinks {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .navlinks.open {
+        display: flex;
+    }
+
+    .navlinks a {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .countdown {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 5%;
+    }
+
+    .ghost-ship {
+        right: 3%;
+        bottom: 2%;
+    }
+
+    .fog {
+        filter: blur(25px);
+    }
+
+    .flow-item {
+        gap: 15px;
+        padding: 15px;
+        min-height: 78px;
+    }
+
+    .flow-number {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .flow-text {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+:root {
+    color-scheme: dark;
+}
+
+::selection {
+    background: #d4af37;
+    color: #000;
+}
+/* LIVE EVENT TIMER */
+
+.timer-status,
+.projector-status {
+    color: #f4d17b;
+    font: bold 14px Arial, sans-serif;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-top: 20px;
+    text-shadow: 0 0 12px #d4af3788;
+}
+
+.timer-boxes {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* PROJECTOR FULLSCREEN MODE */
+
+#countdown:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    padding: 35px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at center, #382817 0%, #160f08 55%, #030303 100%);
+    overflow-y: auto;
+}
+
+#countdown:fullscreen .section-heading {
+    margin-bottom: 35px;
+}
+
+#countdown:fullscreen .section-heading h2 {
+    font-size: clamp(40px, 6vw, 85px);
+    color: #f4d17b;
+    text-shadow: 0 0 25px #d4af3788;
+}
+
+#countdown:fullscreen .section-heading p {
+    font-size: clamp(15px, 2vw, 23px);
+    color: #e8bd63;
+}
+
+#countdown:fullscreen .countdown {
+    width: 90%;
+    max-width: 1400px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 30px auto;
+}
+
+#countdown:fullscreen .timebox {
+    padding: 45px 10px;
+    background: linear-gradient(145deg, #21170d, #080604);
+    border: 2px solid #d4af37;
+    box-shadow: 0 0 30px #d4af3744, inset 0 0 20px #d4af3715;
+}
+
+#countdown:fullscreen .timebox strong {
+    font-size: clamp(65px, 12vw, 170px);
+    color: #f4d17b;
+    text-shadow: 0 0 25px #d4af3788;
+}
+
+#countdown:fullscreen .timebox span {
+    font-size: clamp(14px, 2vw, 24px);
+    letter-spacing: 5px;
+    color: #e8bd63;
+}
+
+#countdown:fullscreen #projectorStatus {
+    font-size: clamp(18px, 3vw, 30px);
+}
+
+#countdown:fullscreen #countdownNote {
+    font-size: 18px;
+    color: #f4d17b;
+}
+
+#countdown:fullscreen #projectorModeBtn {
+    display: none;
+}
+
+@media(max-width: 600px) {
+    #countdown:fullscreen .countdown {
+        width: 100%;
+        gap: 8px;
+    }
+
+    #countdown:fullscreen .timebox {
+        padding: 25px 5px;
+    }
+
+    #countdown:fullscreen .timebox span {
+        letter-spacing: 1px;
+    }
+}
+/* CENTER ALIGN ECHONA TIMER */
+
+.echona-timer {
+    width: 100%;
+    max-width: 750px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.timer-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: center;
+    align-items: center;
+}
+
+.countdown-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.countdown-section .section-heading {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.countdown {
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    align-items: center;
+}
+
+#projectorStatus,
+#countdownNote {
+    width: 100%;
+    text-align: center;
+}
+.hero .timer-status {
+    color: #f4d17b !important;
+    font: bold 14px Arial, sans-serif !important;
+    letter-spacing: 3px;
+    text-align: center;
+    margin: 20px 0 0 !important;
+    text-shadow: 0 0 12px #d4af3788;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING CODE BACKGROUND -->
+<div class="code-motion" id="codeMotion"></div>
+
+<!-- GLOBAL EFFECTS -->
+<div id="stars" aria-hidden="true"></div>
+<div class="fog" aria-hidden="true"></div>
+<div class="lightning" id="lightning" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home" class="logo">☠ FWD</a>
+
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">
+        ☰ MENU
+    </button>
+
+    <div class="navlinks" id="navlinks">
+        <a href="#about">Mission</a>
+        <a href="#events">Challenges</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#judges">Judges</a>
+        <a href="#eventflow">Event Flow</a>
+        <a href="#rules">Rules</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<!-- HERO -->
+<header class="hero" id="home">
+    <div class="hero-content">
+
+        <p class="eyebrow">ECHONA '26 • Mini Hackathon</p>
+
+        <div class="hero-image">
+            <img
+                src="frankenstein_banner_corrected.png"
+                alt="Frankenstein Web and Deploy pirate-tech banner"
+            >
+        </div>
+
+        <p>
+            Imagine the impossible. Build your idea.
+            Bring your creation to life with code and
+            launch it beyond the screen.
+        </p>
+
+        <!-- ECHONA LIVE TIMER -->
+        <div class="echona-timer">
+
+            <p class="timer-title">✦ ECHONA EVENT TIMER ✦</p>
+
+            <div class="timer-boxes">
+
+                <div class="timer-box">
+                    <strong data-time="hours">00</strong>
+                    <span>HOURS</span>
+                </div>
+
+                <div class="timer-box">
+                    <strong data-time="minutes">00</strong>
+                    <span>MINUTES</span>
+                </div>
+
+                <div class="timer-box">
+                    <strong data-time="seconds">00</strong>
+                    <span>SECONDS</span>
+                </div>
+
+            </div>
+
+            <p class="timer-date">
+                31 OCTOBER 2026 | 10:00 AM – 2:00 PM IST
+            </p>
+
+            <p class="timer-status" data-timer-status>
+                EVENT STARTS AT 10:00 AM
+            </p>
+
+        </div>
+
+        <div class="scroll-note">SCROLL TO DISCOVER ↓</div>
+
+    </div>
+
+    <div class="ghost-ship" aria-hidden="true">🏴‍☠️🚢</div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="section-heading reveal">
+    <p class="eyebrow">YOUR MISSION STARTS HERE</p>
+    <h2>Code the Unknown</h2>
+    <div class="divider"></div>
+    <p>
+        A pirate-inspired web challenge for creators who want
+        to design, develop, and deploy something memorable.
+    </p>
+</div>
+        <h2>Code the Unknown</h2>
+        <div class="divider"></div>
+
+        <p>
+            A pirate-inspired web challenge for creators who want
+            to design, develop, and deploy something memorable.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card reveal">
+            <div class="icon">⚙️</div>
+            <h3>The Challenge</h3>
+            <p>
+                Create a polished website with a clear purpose,
+                useful features, and creative design.
+            </p>
+        </article>
+
+        <article class="card reveal">
+            <div class="icon">🧭</div>
+            <h3>Your Crew</h3>
+            <p>
+                Work together, share ideas, and prepare a
+                demonstration of your finished project.
+            </p>
+        </article>
+
+        <article class="card reveal">
+            <div class="icon">🚀</div>
+            <h3>Your Launch</h3>
+            <p>
+                Test your website and prepare to showcase
+                your creation on the web.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="stats reveal">
+
+        <div class="stat">
+            <strong>01</strong>
+            <span>Imagine</span>
+        </div>
+
+        <div class="stat">
+            <strong>02</strong>
+            <span>Build</span>
+        </div>
+
+        <div class="stat">
+            <strong>03</strong>
+            <span>Deploy</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- CHALLENGES -->
+<section id="events">
+
+    <div class="section-heading reveal">
+        <p class="eyebrow">CHOOSE YOUR TOOLS</p>
+        <h2>Build Your Legend</h2>
+        <div class="divider"></div>
+
+        <p>
+            Combine innovation, design, and development
+            to make a project worth remembering.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card reveal">
+            <div class="icon">🧠</div>
+            <h3>Idea &amp; Innovation</h3>
+            <p>
+                Start with a real problem and build a useful,
+                original solution.
+            </p>
+        </article>
+
+        <article class="card reveal">
+            <div class="icon">🎨</div>
+            <h3>Design &amp; Experience</h3>
+            <p>
+                Create a responsive interface with clear layouts
+                and smooth interactions.
+            </p>
+        </article>
+
+        <article class="card reveal">
+            <div class="icon">🌐</div>
+            <h3>Web &amp; Deploy</h3>
+            <p>
+                Make your website work on mobile and desktop,
+                and test it before presenting.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- COUNTDOWN -->
+<!-- COUNTDOWN / PROJECTOR TIMER -->
+
+<section class="countdown-section" id="countdown">
+
+    <div class="section-heading reveal">
+
+        <p class="eyebrow">THE CLOCK IS TICKING</p>
+
+        <h2>ECHONA LIVE TIMER</h2>
+
+        <div class="divider"></div>
+
+        <p>Every second counts. Let the mission begin!</p>
+
+    </div>
+
+    <div class="countdown reveal">
+
+        <div class="timebox">
+            <strong data-time="hours">00</strong>
+            <span>HOURS</span>
+        </div>
+
+        <div class="timebox">
+            <strong data-time="minutes">00</strong>
+            <span>MINUTES</span>
+        </div>
+
+        <div class="timebox">
+            <strong data-time="seconds">00</strong>
+            <span>SECONDS</span>
+        </div>
+
+    </div>
+
+    <p id="projectorStatus" class="projector-status">
+        EVENT STARTS AT 10:00 AM
+    </p>
+
+    <p class="small-note" id="countdownNote" style="text-align:center">
+        31 OCTOBER 2026 | 10:00 AM – 2:00 PM IST
+    </p>
+
+    <div style="text-align:center; margin-top:30px;">
+
+        <button class="btn" id="projectorModeBtn">
+            ⛶ FULL SCREEN PROJECTOR MODE
+        </button>
+
+    </div>
+
+</section>
+<!-- JUDGES -->
+<section class="judges-section" id="judges">
+
+    <div class="section-heading reveal">
+        <p class="eyebrow">THE PIRATE UNIVERSE</p>
+        <h2>Our <span>Judges</span></h2>
+        <div class="divider"></div>
+        <p>Meet the experts guiding and evaluating your journey.</p>
+    </div>
+
+    <div class="judges-container">
+
+        <div class="judge-card reveal">
+            <div class="judge-ornament">⚓</div>
+            <div class="judge-star">✦</div>
+            <div class="judge-inner">
+                <div class="judge-photo-frame">
+                    <img src="1.jpeg" alt="Judge 1">
+                </div>
+                <h3>Ravi Ramawat</h3>
+                <p>Sr.Data Scientist&amp; Innovation</p>
+            </div>
+        </div>
+
+        <div class="judge-card reveal">
+            <div class="judge-ornament">⚓</div>
+            <div class="judge-star">✦</div>
+            <div class="judge-inner">
+                <div class="judge-photo-frame">
+                    <img src="2.jpeg" alt="Judge 2">
+                </div>
+                <h3>Ashwani Belani</h3>
+                <p>Senior Full Stack&amp; Innovation</p>
+            </div>
+        </div>
+
+        <div class="judge-card reveal">
+            <div class="judge-ornament">⚓</div>
+            <div class="judge-star">✦</div>
+            <div class="judge-inner">
+                <div class="judge-photo-frame">
+                    <img src="3.jpeg" alt="Judge 3">
+                </div>
+                <h3>Vikas Kumar</h3>
+                <p>Senior Data Analyst</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PHOENIX EVENT FLOW -->
+<section class="event-flow-section" id="eventflow">
+
+    <div class="section-heading reveal">
+
+        <p class="eyebrow">YOUR MISSION BEGINS HERE</p>
+
+        <h2>Phoenix Event Flow</h2>
+
+        <div class="divider"></div>
+
+        <p>
+            Complete every mission, fix the application,
+            test your solution and successfully deploy your project.
+        </p>
+
+    </div>
+
+    <div class="event-flow-container">
+
+        <!-- STEP 01 -->
+        <div class="flow-item reveal">
+
+            <div class="flow-number">01</div>
+
+            <div class="flow-text">
+                Fix the Application
+
+                <span>Debug & Repair All Three Components</span>
+
+                <p class="flow-description">
+                    Debug and fix all three components:
+                    <b>phoenix-backend</b>,
+                    <b>phoenix-frontend</b> and
+                    <b>phoenix-ci</b>.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 02 -->
+        <div class="flow-item reveal">
+
+            <div class="flow-number">02</div>
+
+            <div class="flow-text">
+                Test Your Solution
+
+                <span>Upload Project to Phoenix Grader</span>
+
+                <p class="flow-description">
+                    Upload the complete project folder to the official
+                    Phoenix Grader. It will run <b>67 hidden tests</b>
+                    and display your score. You may submit multiple
+                    times to improve your score.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 03 -->
+        <div class="flow-item reveal">
+
+            <div class="flow-number">03</div>
+
+            <div class="flow-text">
+                Deploy Your Application
+
+                <span>Launch Your Corrected Application</span>
+
+                <p class="flow-description">
+                    Deploy your corrected application using the
+                    deployment procedure specified in the project
+                    instructions. After successful deployment,
+                    copy your <b>Live Application URL</b>.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 04 -->
+        <div class="flow-item reveal">
+
+            <div class="flow-number">04</div>
+
+            <div class="flow-text">
+                Prepare Your Technical Report
+
+                <span>Create REPORT.md in Your Project Folder</span>
+
+                <p class="flow-description">
+                    Create a file named <b>REPORT.md</b> and explain
+                    every fix implemented in your project.
+                    Include the problem identified, root cause,
+                    fix implemented and how you verified that
+                    the fix works.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STEP 05 -->
+        <div class="flow-item reveal">
+
+            <div class="flow-number">05</div>
+
+            <div class="flow-text">
+                Final Submission
+
+                <span>Complete Your Project Submission</span>
+
+                <p class="flow-description">
+                    Submit your completed project with the
+                    required technical report and your
+                    <b>Live Application URL</b>.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- RULES -->
+<section id="rules">
+
+    <div class="section-heading reveal">
+        <p class="eyebrow">BEFORE YOU SET SAIL</p>
+        <h2>Rules of the Voyage</h2>
+        <div class="divider"></div>
+
+        <p>
+            Check the official event rulebook for final
+            requirements, timings, and participation details.
+        </p>
+    </div>
+
+    <div class="rules">
+
+        <div class="rule reveal">
+            <b>01 — Originality:</b>
+            Explain your idea and your own contribution.
+        </div>
+
+        <div class="rule reveal">
+            <b>02 — Functionality:</b>
+            Test all important links, buttons, and website features.
+        </div>
+
+        <div class="rule reveal">
+            <b>03 — Responsive Design:</b>
+            Make sure the project works on mobile and desktop.
+        </div>
+
+        <div class="rule reveal">
+            <b>04 — Presentation:</b>
+            Be ready to explain the problem, solution, and tech stack.
+        </div>
+
+        <div class="rule reveal">
+            <b>05 — Official Details:</b>
+            Follow the event organisers' final instructions.
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+
+    <p class="eyebrow">READY, DEVELOPER?</p>
+
+    <h2>Bring Your Creation to Life</h2>
+
+    <p>
+        Think boldly, build carefully, and let your project
+        sail from local code to the live web.
+    </p>
+
+    <a href="#home" class="btn">Back to the Top ↑</a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <strong>☠ FRANKENSTEIN WEB &amp; DEPLOY</strong>
+
+    <p>ECHONA '26 inspired design • HTML, CSS &amp; JavaScript</p>
+
+    <p>design by Bhavna</p>
+</footer>
+
+<script>
+
+/* ==================================
+   1. TWINKLING BACKGROUND STARS
+================================== */
+
+const starContainer = document.getElementById("stars");
+
+for (let i = 0; i < 55; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+    star.textContent = Math.random() > 0.5 ? "✦" : "✧";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (7 + Math.random() * 12) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    starContainer.appendChild(star);
+}
+
+/* ==================================
+   2. FALLING GOLDEN STARS
+================================== */
+
+function createFallingStar() {
+
+    const star = document.createElement("span");
+
+    star.className = "falling-star";
+    star.textContent = Math.random() > 0.5 ? "✦" : "✧";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.fontSize = (10 + Math.random() * 14) + "px";
+    star.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 8000);
+}
+
+setInterval(createFallingStar, 500);
+
+/* ==================================
+   3. RANDOM LIGHTNING
+================================== */
+
+function flashLightning() {
+
+    const lightning = document.getElementById("lightning");
+
+    lightning.classList.remove("flash");
+
+    void lightning.offsetWidth;
+
+    lightning.classList.add("flash");
+}
+
+function scheduleLightning() {
+
+    setTimeout(() => {
+
+        flashLightning();
+
+        scheduleLightning();
+
+    }, 8000 + Math.random() * 12000);
+}
+
+scheduleLightning();
+
+/* ==================================
+   4. GOLDEN CURSOR PARTICLES
+================================== */
+
+let lastParticleTime = 0;
+
+document.addEventListener("pointermove", function(event) {
+
+    if (event.pointerType === "touch") return;
+
+    const now = Date.now();
+
+    if (now - lastParticleTime < 60) return;
+
+    lastParticleTime = now;
+
+    const particle = document.createElement("span");
+
+    particle.className = "cursor-particle";
+
+    particle.style.left = event.clientX + "px";
+    particle.style.top = event.clientY + "px";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 850);
+});
+
+/* ==================================
+   5. MOBILE NAVIGATION
+================================== */
+
+const menuButton = document.getElementById("menuBtn");
+
+const navLinks = document.getElementById("navlinks");
+
+menuButton.addEventListener("click", function() {
+
+    navLinks.classList.toggle("open");
+
+});
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("open");
+
+    });
+
+});
+
+/* ==================================
+   6. SCROLL REVEAL ANIMATIONS
+================================== */
+
+const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+/* ==================================
+   7. EVENT TIMER — 31 OCTOBER 2026
+   Starts at 10:00 AM and ends at 2:00 PM (India time)
+================================== */
+
+
+        /* ==========================================
+  /* ==========================================
+   7. ECHONA LIVE EVENT TIMER
+   DATE: 31 OCTOBER 2026
+   START: 10:00 AM IST
+   END: 02:00 PM IST
+========================================== */
+
+const eventStart = new Date(
+    "2026-10-31T10:00:00+05:30"
+).getTime();
+
+const eventEnd = new Date(
+    "2026-10-31T14:00:00+05:30"
+).getTime();
+
+function updateCountdown() {
+
+    const now = Date.now();
+
+    let elapsedTime;
+    let statusText;
+
+    if (now < eventStart) {
+
+        elapsedTime = 0;
+        statusText = "EVENT STARTS AT 10:00 AM";
+
+    } else if (now < eventEnd) {
+
+        elapsedTime = now - eventStart;
+        statusText = "✦ EVENT IS LIVE ✦";
+
+    } else {
+
+        elapsedTime = eventEnd - eventStart;
+        statusText = "✦ EVENT COMPLETED ✦";
+
+    }
+
+    const totalSeconds = Math.floor(elapsedTime / 1000);
+
+    const hours = Math.floor(totalSeconds / 3600);
+
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+    const seconds = totalSeconds % 60;
+
+    // Update both timers
+    document.querySelectorAll('[data-time="hours"]').forEach(el => {
+        el.textContent = String(hours).padStart(2, "0");
+    });
+
+    document.querySelectorAll('[data-time="minutes"]').forEach(el => {
+        el.textContent = String(minutes).padStart(2, "0");
+    });
+
+    document.querySelectorAll('[data-time="seconds"]').forEach(el => {
+        el.textContent = String(seconds).padStart(2, "0");
+    });
+
+    // Update status
+    document.querySelectorAll("[data-timer-status]").forEach(el => {
+        el.textContent = statusText;
+    });
+
+    const projectorStatus = document.getElementById("projectorStatus");
+
+    if (projectorStatus) {
+        projectorStatus.textContent = statusText;
+    }
+
+}
+
+// Start timer
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+/* ==========================================
+   PROJECTOR FULLSCREEN MODE
+========================================== */
+
+const projectorButton = document.getElementById("projectorModeBtn");
+
+const timerSection = document.getElementById("countdown");
+
+if (projectorButton && timerSection) {
+
+    projectorButton.addEventListener("click", async function() {
+
+        try {
+
+            if (!document.fullscreenElement) {
+                await timerSection.requestFullscreen();
+            } else {
+                await document.exitFullscreen();
+            }
+
+        } catch (error) {
+            console.error("Projector fullscreen error:", error);
+        }
+
+    });
+
+}
+/* ==================================
+   8. FLOATING PROGRAMMING CODE
+================================== */
+
+const codeArea = document.getElementById("codeMotion");
+
+const codeLines = [
+    "#include <iostream>",
+    "using namespace std;",
+    "int main() {",
+    "cout << 'Hello World';",
+    "return 0;",
+    "console.log('ECHONA');",
+    "function deploy()",
+    "const website = true;",
+    "<html>",
+    "body { color: gold; }",
+    "while(true) { }",
+    "01010101",
+    "git push origin main;",
+    "System.out.println();"
+];
+
+for (let i = 0; i < 30; i++) {
+
+    const code = document.createElement("div");
+
+    code.className = "floating-code";
+
+    code.innerText =
+        codeLines[Math.floor(Math.random() * codeLines.length)];
+
+    code.style.left = Math.random() * 100 + "%";
+    code.style.top = Math.random() * 100 + "%";
+
+    code.style.animationDuration =
+        (12 + Math.random() * 15) + "s";
+
+    code.style.animationDelay =
+        (-Math.random() * 20) + "s";
+
+    code.style.fontSize =
+        (11 + Math.random() * 8) + "px";
+
+    codeArea.appendChild(code);
+}
+
+</script>
+
+</body>
+</html>
